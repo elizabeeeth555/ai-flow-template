@@ -20,6 +20,8 @@
 - [ ] README.md をアプリの概要・起動方法に置き換える
 - [ ] `docs/PROJECT.md` の「未設定」を埋める。特に一括検証コマンド
 - [ ] **check コマンドを3か所で同じ内容にする**：`docs/PROJECT.md`・`.github/workflows/ci.yml` の check 行（`# PROJECT VALUE` の次の1行）・`.ai-flow/config/flow.yml` の `test.command`。未設定のままだとCIとテストは必ず失敗する（初期状態は意図的に失敗）
+- [ ] CIは、テストが0件の場合と全件skipの場合にfailにする。テスト失敗を成功扱いにしない（`|| true` 等で失敗を握りつぶさない）
+- [ ] `flow.yml` の `test.command` と `ci.yml` のテスト実行が意味的に一致しているか確認する
 - [ ] テストでネットワークが要る／要らないを確認（`test.command` は agent 段のテストで、ネットワークなしでも走れる形にする）
 - [ ] デプロイ・公開に連動するファイルがあれば `strict_paths` に追加（`.ai-flow/config/flow.yml`）。本番設定など触らせたくないファイルは `forbidden_paths` に追加し、`docs/PROJECT.md`「ガードの追加」に書く
 - [ ] `central.sha` と `ci.yml` の `ai-flow-core` 参照SHAは、そのまま使う（両者は**別の値でよい**：`ci.yml` は reusable workflow の版を `AI_FLOW_CI_VERSION` と一緒に管理し、`central.sha` は core の動作確認済みの版。変えるときは通常のPRで）
